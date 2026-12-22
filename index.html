@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tập Tiếng Anh 8 - Cuối Học Kỳ 1 (4 Đề Tương Tác & Lý Thuyết)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { 
+      font-family: 'Inter', sans-serif;
+      font-size: 1.125rem; /* 18px Base Font */
+    }
+    .option-btn:hover { background-color: #f1f5f9; }
+    .correct-ans { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+    .wrong-ans { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+    u { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 antialiased pb-16">
+
+  <!-- Sticky Header -->
+  <header class="bg-indigo-600 text-white shadow-md py-4 px-4 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-amber-400 text-indigo-950 p-2.5 rounded-xl font-bold text-xl">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-extrabold tracking-wide">ENGLISH 8 - FINAL TERM 1</h1>
+          <p class="text-indigo-200 text-sm font-medium">Hệ Thống Ôn Tập Lý Thuyết & 4 Bộ Đề Cuối Học Kỳ 1</p>
+        </div>
+      </div>
+      
+      <!-- Navigation Tabs: Theory + 4 Tests -->
+      <div id="test-selector" class="flex flex-wrap justify-center gap-1.5 bg-indigo-800/80 p-1.5 rounded-xl border border-indigo-500/50">
+        <button onclick="switchTab('theory')" id="btn-tab-theory" class="px-3.5 py-2 text-sm md:text-base font-bold rounded-lg transition text-indigo-100 hover:bg-indigo-700 flex items-center gap-1.5">
+          <i class="fa-solid fa-book-open"></i> Lý Thuyết
+        </button>
+        <button onclick="switchTab(1)" id="btn-tab-1" class="px-4 py-2 text-sm md:text-base font-bold rounded-lg transition bg-white text-indigo-700 shadow-sm">Đề 1</button>
+        <button onclick="switchTab(2)" id="btn-tab-2" class="px-4 py-2 text-sm md:text-base font-bold rounded-lg transition text-indigo-100 hover:bg-indigo-700">Đề 2</button>
+        <button onclick="switchTab(3)" id="btn-tab-3" class="px-4 py-2 text-sm md:text-base font-bold rounded-lg transition text-indigo-100 hover:bg-indigo-700">Đề 3</button>
+        <button onclick="switchTab(4)" id="btn-tab-4" class="px-4 py-2 text-sm md:text-base font-bold rounded-lg transition text-indigo-100 hover:bg-indigo-700">Đề 4</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 mt-6">
+    
+    <!-- ==================== SECTION: THEORETICAL REVISION ==================== -->
+    <div id="theory-section" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-indigo-950 flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-amber-500"></i> TỔNG HỢP LÝ THUYẾT ÔN TẬP CUỐI HK1
+          </h2>
+          <p class="text-slate-600 text-base mt-1">Hệ thống hóa 100% từ vựng, phát âm, trọng âm và cấu trúc ngữ pháp xuất hiện trong 4 đề ôn tập.</p>
+        </div>
+        <button onclick="switchTab(1)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-3 rounded-xl shadow-sm transition text-base whitespace-nowrap">
+          Bắt đầu làm Đề 1 <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+
+      <!-- 1. Pronunciation & Stress -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="text-xl font-extrabold text-indigo-900 border-b-2 border-indigo-100 pb-2 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-volume-high text-indigo-600"></i> 1. PRONUNCIATION (PHÁT ÂM)
+          </h3>
+          <div class="space-y-4 text-base">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-indigo-800 mb-1">Nhóm âm /aʊ/ – /uː/ – /ʊə/:</p>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                <li><strong>/aʊ/:</strong> m<u>ou</u>se, c<u>ou</u>nt, l<u>ou</u>d, <u>ou</u>t, h<u>ou</u>se, h<u>ou</u>r, <u>ou</u>r, fl<u>ou</u>r, s<u>ou</u>r</li>
+                <li><strong>/uː/:</strong> gr<u>ou</u>p</li>
+                <li><strong>/ʊə/:</strong> t<u>ou</u>r, s<u>u</u>re, p<u>oo</u>r</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-indigo-800 mb-1">Nhóm âm /ɔɪ/ – /aɪə/:</p>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                <li><strong>/ɔɪ/:</strong> app<u>oi</u>nt, c<u>oi</u>n, v<u>oi</u>ce, p<u>oi</u>nt, b<u>oi</u>l, j<u>oi</u>n, n<u>oi</u>se, tort<u>oi</u>se</li>
+                <li><strong>/aɪə/:</strong> ch<u>oi</u>r</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="text-xl font-extrabold text-indigo-900 border-b-2 border-indigo-100 pb-2 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-wave-square text-amber-500"></i> 2. WORD STRESS (TRỌNG ÂM)
+          </h3>
+          <div class="space-y-3 text-base">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="font-bold text-emerald-700">2 âm tiết – Trọng âm 1:</span>
+              <p class="text-slate-700 mt-1">lantern, worship, value, harvest, village, custom, livestock, highland</p>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="font-bold text-rose-700">2 âm tiết – Trọng âm 2:</span>
+              <p class="text-slate-700 mt-1">admire, parade, bamboo</p>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="font-bold text-emerald-700">3 âm tiết – Trọng âm 1:</span>
+              <p class="text-slate-700 mt-1">festival, offering, ancestor, relative, heritage, ornament, ceremony, holiday, decorate</p>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="font-bold text-rose-700">3 âm tiết – Trọng âm 2:</span>
+              <p class="text-slate-700 mt-1">contestant, addition, pagoda, tradition, minority</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Vocabulary & Dictionary Collocations -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-xl font-extrabold text-indigo-900 border-b-2 border-indigo-100 pb-2 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-spell-check text-emerald-600"></i> 3. VOCABULARY & DICTIONARY COLLOCATIONS
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-base">
+          <div class="space-y-3">
+            <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-100">
+              <h4 class="font-bold text-indigo-950 mb-2">A. Chủ đề Đời sống & Văn hóa dân tộc:</h4>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li><strong>Kiến trúc & Công cụ:</strong> waterwheel (cối xay nước), loom (khung cửi), stilt house (nhà sàn), communal house (nhà rông), bamboo house (nhà tre), wooden statue (tượng gỗ), terraced fields (ruộng bậc thang), combine harvesters (máy gặt đập liên hợp).</li>
+                <li><strong>Nông nghiệp & Ẩm thực:</strong> livestock (gia súc), crops (mùa màng), sticky rice (gạo nếp), green rice flakes / com dep (cốm dẹp), young rice (cốm/lúa non), can wine (rượu cần), orchards (vườn cây ăn trái).</li>
+                <li><strong>Phong tục & Lễ hội:</strong> customs (phong tục), traditions (truyền thống), offerings (lễ vật), family altar (bàn thờ gia tiên), ancestors (tổ tiên), longevities (lời chúc trường thọ), lion dance (múa lân), folk songs (dân ca), Ngo Boat Race (đua ghe Ngo), floating lanterns (đèn hoa đăng), family reunion (đoàn tụ gia đình), chase away bad luck (xua đuổi vận xui), live in harmony (sống hòa thuận).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-100 h-full">
+              <h4 class="font-bold text-amber-950 mb-2">B. Cụm từ Từ điển (Dictionary Skills):</h4>
+              <ul class="space-y-2.5 text-slate-700">
+                <li><strong>• tradition (n):</strong> <em>keep traditions alive / keep tradition alive</em> (giữ gìn truyền thống sống mãi), <em>follow a tradition</em> (theo truyền thống), <em>break with tradition</em> (phá vỡ truyền thống).</li>
+                <li><strong>• danger (n):</strong> <em>face danger</em> (đối mặt với nguy hiểm), <em>in danger (of)</em> (gặp nguy hiểm), <em>out of danger</em> (qua cơn nguy hiểm).</li>
+                <li><strong>• offer (n):</strong> <em>special offer</em> (ưu đãi đặc biệt), <em>open to offers</em> (sẵn sàng thương lượng giá), <em>accept an offer</em> (chấp nhận đề nghị).</li>
+                <li><strong>• safety (n):</strong> <em>return home safely</em> (trở về nhà an toàn), <em>ensure / keep the safety of</em> (đảm bảo sự an toàn cho ai).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Word Forms Table -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-xl font-extrabold text-indigo-900 border-b-2 border-indigo-100 pb-2 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-table-list text-indigo-600"></i> 4. WORD FORMS (CẤU TẠO TỪ TRONG 4 ĐỀ)
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-base">
+            <thead>
+              <tr class="bg-indigo-600 text-white">
+                <th class="p-3 rounded-tl-xl">Từ gốc</th>
+                <th class="p-3">Từ biến đổi</th>
+                <th class="p-3">Loại từ & Nghĩa</th>
+                <th class="p-3">Từ gốc</th>
+                <th class="p-3">Từ biến đổi</th>
+                <th class="p-3 rounded-tr-xl">Loại từ & Nghĩa</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-white">
+                <td class="p-2.5 font-semibold">PARTICIPATE</td>
+                <td class="p-2.5 font-bold text-indigo-700">participants</td>
+                <td class="p-2.5 text-slate-600">(n) người tham gia</td>
+                <td class="p-2.5 font-semibold">POLITE</td>
+                <td class="p-2.5 font-bold text-indigo-700">impolite</td>
+                <td class="p-2.5 text-slate-600">(adj) bất lịch sự</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 font-semibold">CULTURE</td>
+                <td class="p-2.5 font-bold text-indigo-700">cultural</td>
+                <td class="p-2.5 text-slate-600">(adj) thuộc văn hóa</td>
+                <td class="p-2.5 font-semibold">INHERIT</td>
+                <td class="p-2.5 font-bold text-indigo-700">heritage</td>
+                <td class="p-2.5 text-slate-600">(n) di sản</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-2.5 font-semibold">SPECIAL</td>
+                <td class="p-2.5 font-bold text-indigo-700">specially</td>
+                <td class="p-2.5 text-slate-600">(adv) một cách đặc biệt</td>
+                <td class="p-2.5 font-semibold">CONVENIENCE</td>
+                <td class="p-2.5 font-bold text-indigo-700">convenient</td>
+                <td class="p-2.5 text-slate-600">(adj) thuận tiện</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 font-semibold">POPULAR</td>
+                <td class="p-2.5 font-bold text-indigo-700">unpopular</td>
+                <td class="p-2.5 text-slate-600">(adj) không phổ biến</td>
+                <td class="p-2.5 font-semibold">COMMUNAL</td>
+                <td class="p-2.5 font-bold text-indigo-700">communally</td>
+                <td class="p-2.5 text-slate-600">(adv) chung, cùng nhau</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-2.5 font-semibold">CREATIVE</td>
+                <td class="p-2.5 font-bold text-indigo-700">creativity</td>
+                <td class="p-2.5 text-slate-600">(n) sự sáng tạo</td>
+                <td class="p-2.5 font-semibold">WORSHIPPER</td>
+                <td class="p-2.5 font-bold text-indigo-700">worship</td>
+                <td class="p-2.5 text-slate-600">(v) thờ cúng</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 font-semibold">CONNECTION</td>
+                <td class="p-2.5 font-bold text-indigo-700">connected / were connected</td>
+                <td class="p-2.5 text-slate-600">(v) kết nối / được nối</td>
+                <td class="p-2.5 font-semibold">PICTURE</td>
+                <td class="p-2.5 font-bold text-indigo-700">picturesque</td>
+                <td class="p-2.5 text-slate-600">(adj) đẹp như tranh</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-2.5 font-semibold">COMPETE</td>
+                <td class="p-2.5 font-bold text-indigo-700">competition</td>
+                <td class="p-2.5 text-slate-600">(n) cuộc thi</td>
+                <td class="p-2.5 font-semibold">GENERATE</td>
+                <td class="p-2.5 font-bold text-indigo-700">generations</td>
+                <td class="p-2.5 text-slate-600">(n) thế hệ</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 font-semibold">TRADITION</td>
+                <td class="p-2.5 font-bold text-indigo-700">traditional</td>
+                <td class="p-2.5 text-slate-600">(adj) truyền thống</td>
+                <td class="p-2.5 font-semibold">DIVERSE</td>
+                <td class="p-2.5 font-bold text-indigo-700">diversity</td>
+                <td class="p-2.5 text-slate-600">(n) sự đa dạng</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-2.5 font-semibold">SKILL</td>
+                <td class="p-2.5 font-bold text-indigo-700">skillfully</td>
+                <td class="p-2.5 text-slate-600">(adv) một cách khéo léo</td>
+                <td class="p-2.5 font-semibold">RESPECT</td>
+                <td class="p-2.5 font-bold text-indigo-700">respect</td>
+                <td class="p-2.5 text-slate-600">(n) sự kính trọng</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 font-semibold">FLOOD</td>
+                <td class="p-2.5 font-bold text-indigo-700">floods</td>
+                <td class="p-2.5 text-slate-600">(n) lũ lụt</td>
+                <td class="p-2.5 font-semibold">SOCIAL / STRESS / MINOR</td>
+                <td class="p-2.5 font-bold text-indigo-700">socialize / stressed / minorities</td>
+                <td class="p-2.5 text-slate-600">(v) giao lưu / (adj) căng thẳng / (n) dân tộc thiểu số</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. Grammar & Sentence Structures -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-xl font-extrabold text-indigo-900 border-b-2 border-indigo-100 pb-2 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-gears text-emerald-600"></i> 5. GRAMMAR & SENTENCE STRUCTURES (NGỮ PHÁP TRỌNG TÂM)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-base">
+          
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-900 mb-1.5">1. Mạo từ (Articles: a / an / the / Ø)</h4>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li><strong>Ø (không mạo từ):</strong> trước danh từ không đếm được/trừu tượng nói chung (<em>bread and milk</em>, <em>space</em>).</li>
+              <li><strong>the:</strong> trước tên dân tộc chỉ cả cộng đồng (<em>the Thai</em>) hoặc tên riêng tổ chức/địa danh (<em>The National Village for Ethnic Culture</em>).</li>
+              <li><strong>a / an:</strong> trước danh từ đếm được số ít nhắc lần đầu (<em>a population of about 1,500,000</em>, <em>an excellent place</em>).</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-900 mb-1.5">2. Từ để hỏi (Wh-questions)</h4>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li><strong>How many + N(số nhiều) + are there...?</strong> (Hỏi số lượng): <em>How many Katu people are there?</em></li>
+              <li><strong>How far is it from... to...?</strong> (Hỏi khoảng cách): <em>How far is it from the centre to your house?</em></li>
+              <li><strong>How long + have/has + S + V3/ed...?</strong> (Hỏi bao lâu): <em>How long have you been to Ha Giang?</em></li>
+              <li><strong>Where / Why / What:</strong> <em>Where do they mainly live?</em> / <em>Why do the Bahnar villagers gather at the communal house?</em></li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-900 mb-1.5">3. So sánh hơn của tính từ & trạng từ</h4>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li><strong>Tính từ dài:</strong> <em>more + adj + than</em> (<em>more difficult</em>, <em>more modern</em>).</li>
+              <li><strong>Trạng từ ngắn:</strong> <em>adv-er + than</em> (<em>earlier</em>, <em>faster</em>).</li>
+              <li><strong>Trạng từ dài:</strong> <em>more + adv + than</em> (<em>more gracefully</em>, <em>more carefully</em>, <em>more simply</em>, <em>more fluently</em>).</li>
+              <li><strong>Chuyển đổi ngang bằng $\rightarrow$ hơn:</strong> <em>S1 + don't/doesn't + V + as + adv + as + S2</em> $\rightarrow$ <em>S2 + V(s/es) + more + adv + than + S1</em>.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-900 mb-1.5">4. Động từ chỉ sở thích & Cấu trúc tương đương</h4>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li><strong>enjoy + V-ing</strong> = <em>My hobby is to V</em>: <em>I enjoy collecting traditional clothes...</em></li>
+              <li><strong>be fond of + V-ing</strong> = <em>love to V</em>: <em>My sister is fond of listening to music.</em></li>
+              <li><strong>stop + V-ing:</strong> ngừng việc đang làm (<em>stop forgetting</em>).</li>
+              <li><strong>prefer + V-ing + to + V-ing:</strong> thích làm gì hơn làm gì (<em>prefer holding traditional festivals to weaving cloth</em>).</li>
+              <li><strong>difficult + to V:</strong> <em>Sausages are difficult to make.</em></li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 md:col-span-2">
+            <h4 class="font-bold text-indigo-900 mb-1.5">5. Câu ghép (Compound Sentences) với <em>but</em> và <em>therefore</em></h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-700">
+              <div class="bg-white p-3 rounded-lg border border-slate-200">
+                <p class="font-bold text-indigo-700">Dùng "but" (nhưng - chỉ sự đối lập):</p>
+                <p class="text-sm mt-1">Mệnh đề 1 + <strong>, but</strong> + Mệnh đề 2.<br><em>VD: I wanted to join the traditional festival, <strong>but</strong> I was too busy.</em></p>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-slate-200">
+                <p class="font-bold text-indigo-700">Dùng "therefore" (do đó - chỉ kết quả):</p>
+                <p class="text-sm mt-1">Mệnh đề 1 + <strong>; therefore,</strong> + Mệnh đề 2.<br><em>VD: Nam studied very hard for the final exam<strong>; therefore,</strong> he got the highest score in his class.</em></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION: PRACTICE TESTS ==================== -->
+    <div id="practice-section">
+      <!-- Test Info Bar -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+          <h2 id="current-test-title" class="text-2xl font-bold text-slate-900">ĐỀ ÔN TẬP CUỐI HK1 - ĐỀ SỐ 1</h2>
+          <p class="text-slate-500 text-base mt-1 flex flex-wrap items-center gap-2">
+            <span><i class="fa-solid fa-list-check text-indigo-600"></i> 36 câu hỏi (Phần II – VIII, lược bỏ Listening)</span>
+            <span>•</span>
+            <span><i class="fa-solid fa-star text-amber-500"></i> Thang điểm 10.0</span>
+          </p>
+        </div>
+        <div class="flex items-center gap-3 w-full md:w-auto">
+          <button onclick="resetCurrentTest()" class="flex-1 md:flex-none bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-3 rounded-xl transition text-base flex items-center justify-center gap-2">
+            <i class="fa-solid fa-rotate-right"></i> Làm lại
+          </button>
+          <button onclick="submitTest()" class="flex-1 md:flex-none bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-7 py-3 rounded-xl shadow-md transition text-lg flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Nộp Bài & Chấm Điểm
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Result Banner (Hidden initially) -->
+      <div id="score-card" class="hidden bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-6 mb-8 text-center shadow-md">
+        <h3 class="text-2xl font-extrabold text-emerald-900 mb-2">KẾT QUẢ BÀI LÀM CỦA BẠN</h3>
+        <div class="text-5xl font-black text-emerald-600 my-2" id="score-text">0.0 / 10</div>
+        <p class="text-slate-700 text-lg font-semibold" id="score-details">Số câu đúng: 0 / 36 câu</p>
+        <p class="text-slate-600 text-base mt-2">Cuộn xuống dưới để xem đáp án đúng và phần giải thích chi tiết từng câu!</p>
+      </div>
+
+      <!-- Questions Injection Container -->
+      <div id="questions-container" class="space-y-8">
+        <!-- Injected by JavaScript -->
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const testsData = {
+      1: {
+        title: "ĐỀ ÔN TẬP CUỐI HK1 - ĐỀ SỐ 1",
+        questions: [
+          // II. Multiple Choice
+          { id: 5, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "5. Choose the word whose underlined part is pronounced differently from the others: A. m<u>ou</u>se  B. c<u>ou</u>nt  C. gr<u>ou</u>p  D. l<u>ou</u>d", options: ["A. mouse", "B. count", "C. group", "D. loud"], ans: 2, exp: "'group' phát âm phần gạch chân là /uː/, các từ còn lại phát âm là /aʊ/." },
+          { id: 6, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "6. Choose the word whose underlined part is pronounced differently from the others: A. app<u>oi</u>nt  B. c<u>oi</u>n  C. ch<u>oi</u>r  D. v<u>oi</u>ce", options: ["A. appoint", "B. coin", "C. choir", "D. voice"], ans: 2, exp: "'choir' phát âm phần gạch chân là /aɪə/, các từ còn lại phát âm là /ɔɪ/." },
+          { id: 7, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "7. Choose the word that has a different stress pattern from the others: A. admire  B. lantern  C. worship  D. value", options: ["A. admire", "B. lantern", "C. worship", "D. value"], ans: 0, exp: "'admire' nhấn trọng âm âm tiết 2 (ad'mire), các từ còn lại nhấn âm tiết 1." },
+          { id: 8, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "8. Choose the word that has a different stress pattern from the others: A. contestant  B. addition  C. festival  D. pagoda", options: ["A. contestant", "B. addition", "C. festival", "D. pagoda"], ans: 2, exp: "'festival' nhấn trọng âm âm tiết 1 ('festival), các từ còn lại nhấn âm tiết 2." },
+          { id: 9, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "9. A: What is that large wooden machine near the river?\nB: It is a __________. People used it to lift water from the river to the fields.", options: ["A. bamboo tree", "B. waterwheel", "C. loom", "D. lion dance"], ans: 1, exp: "'waterwheel' (cối xay nước / guồng nước) là cỗ máy bằng gỗ lớn đặt gần sông để đưa nước lên đồng ruộng." },
+          { id: 10, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "10. A: __________ Katu people are there?\nB: There are 74,000.", options: ["A. How", "B. How often", "C. How many", "D. How much"], ans: 2, exp: "'Katu people' là danh từ đếm được số nhiều nên dùng từ để hỏi số lượng 'How many'." },
+          { id: 11, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "11. A: Why is it important to preserve our cultural __________?\nB: Because they help us remember our history and pass our culture on to younger generations.", options: ["A. customs", "B. festivals", "C. celebrations", "D. traditions"], ans: 3, exp: "Cụm từ 'cultural traditions' (các truyền thống văn hóa) được truyền qua các thế hệ." },
+          { id: 12, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "12. A: Which subject do you think is __________, Math or English?\nB: I think it is Math because I'm bad at Math.", options: ["A. difficult", "B. more difficult", "C. difficulter", "D. most difficult"], ans: 1, exp: "So sánh hơn giữa 2 môn học với tính từ dài 'difficult' -> 'more difficult'." },
+          { id: 13, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "13. A: What do you usually have for breakfast?\nB: I usually have __________ bread and milk.", options: ["A. a", "B. an", "C. the", "D. Ø"], ans: 3, exp: "'bread' và 'milk' là danh từ không đếm được nói chung nên không dùng mạo từ (Ø)." },
+          { id: 14, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "14. A: Lahu boys generally get married at 16.\nB: __________", options: ["A. I don't know what it means.", "B. I think it's too early to get married at that age.", "C. I think they have to help their parents.", "D. They don't agree with me."], ans: 1, exp: "Câu đáp nêu quan điểm phù hợp: 'Tôi nghĩ kết hôn ở độ tuổi đó là quá sớm'." },
+
+          // III. Signs
+          { id: 15, section: "III. SIGNS AND NOTICES (0.5 PT)", type: "mcq", q: "15. What does the sign say? (Biển báo hình người trượt ván có gạch chéo cấm)", options: ["A. There are a few skateboarders in this park.", "B. You don't have to go skateboarding in this park.", "C. You can't skateboard in this park.", "D. People might go skateboarding in this park."], ans: 2, exp: "Biển báo gạch chéo người trượt ván mang nghĩa cấm trượt ván (You can't skateboard in this park)." },
+          { id: 16, section: "III. SIGNS AND NOTICES (0.5 PT)", type: "mcq", q: "16. What does the notice tell us?\n[School Canteen: Milk tea from 20,000 VND – get A FREE cookie every Tuesday | LUNCH DEAL: 35,000 VND]", options: ["A. You buy milk tea and get a free cookie every day.", "B. Milk tea and cookies are always free on Tuesday.", "C. You will get a free cookie when you buy milk tea on Tuesday.", "D. You get milk tea and a cookie for 35,000 VND every day."], ans: 2, exp: "Thông báo ghi rõ mua trà sữa (từ 20.000đ) sẽ được tặng 1 bánh quy miễn phí vào mỗi thứ Ba." },
+
+          // IV. Reading Comprehension
+          { 
+            id: 17, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq",
+            passage: "I feel fortunate that I am living in a peaceful village in southern Viet Nam. The scenery here is beautiful and picturesque with vast fields stretching long distances. The houses are surrounded by green trees. There are lakes, ponds, and canals here and there. The air is fresh and cool. Life here seems to move more slowly than in cities. The people work very hard. They grow vegetables, cultivate rice, and raise cattle. At harvest time, they use combine harvesters to harvest their crops. Many families live by growing fruit trees in the orchards. Others live by fishing in lakes, ponds, and canals. Life in the village is very comfortable for children. They play traditional games. Sometimes they help their parents pick fruit and herd cattle. In the evening, people often meet each other, eat fruit, play chess, sing folk songs, and chat together. They enjoy the peaceful atmosphere of village life. Village life is simple but full of happiness.",
+            q: "17. Write T (True) or F (False): The writer lives in a peaceful village in southern Viet Nam.",
+            options: ["True (T)", "False (F)"], ans: 0, exp: "Đúng (True). Dẫn chứng câu đầu bài: 'I feel fortunate that I am living in a peaceful village in southern Viet Nam.'" 
+          },
+          { id: 18, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "18. Write T (True) or F (False): The air in the village is polluted and hot.", options: ["True (T)", "False (F)"], ans: 1, exp: "Sai (False). Trong bài nêu không khí trong lành và mát mẻ ('The air is fresh and cool')." },
+          { id: 19, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "19. Write T (True) or F (False): People in the village grow vegetables, cultivate rice, and raise cattle.", options: ["True (T)", "False (F)"], ans: 0, exp: "Đúng (True). Dẫn chứng: 'They grow vegetables, cultivate rice, and raise cattle.'" },
+          { id: 20, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "20. Write T (True) or F (False): Children in the village only stay at home and never help their parents.", options: ["True (T)", "False (F)"], ans: 1, exp: "Sai (False). Trẻ em chơi trò chơi dân gian và thỉnh thoảng giúp bố mẹ hái trái cây, chăn gia súc ('Sometimes they help their parents pick fruit and herd cattle')." },
+          { id: 21, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "21. What do people in the village often do in the evening according to local life?", options: ["A. They go shopping in big supermarkets.", "B. They meet each other, eat fruit, play chess, sing folk songs, and chat.", "C. They work in factories until midnight.", "D. They travel to nearby cities to watch films."], ans: 1, exp: "Dẫn chứng: 'In the evening, people often meet each other, eat fruit, play chess, sing folk songs, and chat together.'" },
+          { id: 22, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "22. Which of the following is NOT mentioned in the passage?", options: ["A. The village has lakes, ponds, and canals.", "B. Some families live by growing fruit trees.", "C. People in the village are unfriendly to visitors.", "D. Children often play traditional games together outside."], ans: 2, exp: "Thông tin người dân không thân thiện với khách không hề được đề cập trong bài." },
+
+          // V. Fill in the blanks
+          { 
+            id: 23, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq",
+            passage: "Vietnam is a multicultural country with 54 ethnic groups. Each group has its own language, customs, and (23) __________. The Hmong people are famous for their (24) __________ clothes and traditional festivals. The Thai people often (25) __________ rice and live in houses built on stilts. During festivals, people sing and dance (26) __________ to celebrate their culture. Today, many young people are interested in learning about their ancestors' lifestyles. They should stop (27) __________ their traditional customs because these values are important for future generations. Although ethnic groups have different ways of life, they live (28) __________ harmony and respect each other.",
+            q: "Blank (23):", options: ["A. language", "B. tradition", "C. festival", "D. mountain"], ans: 1, exp: "Danh từ 'tradition' (truyền thống) song song với 'language, customs'." 
+          },
+          { id: 24, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (24):", options: ["A. beautiful", "B. colourful", "C. peaceful", "D. traditional"], ans: 1, exp: "Người H'Mông nổi tiếng với trang phục sặc sỡ nhiều màu sắc ('colourful clothes')." },
+          { id: 25, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (25):", options: ["A. grows", "B. growing", "C. grow", "D. grew"], ans: 2, exp: "Chủ ngữ số nhiều 'The Thai people' ở thì hiện tại đơn dùng động từ nguyên mẫu 'grow'." },
+          { id: 26, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (26):", options: ["A. happily", "B. carefully", "C. beautifully", "D. slowly"], ans: 0, exp: "Trạng từ 'happily' (một cách vui vẻ) phù hợp với không khí ca hát nhảy múa trong lễ hội." },
+          { id: 27, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (27):", options: ["A. forget", "B. forgetting", "C. to forget", "D. forgot"], ans: 1, exp: "Cấu trúc 'stop + V-ing' (ngừng làm việc gì): ngừng quên đi các phong tục truyền thống." },
+          { id: 28, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (28):", options: ["A. on", "B. at", "C. in", "D. for"], ans: 2, exp: "Cụm từ cố định: 'live in harmony' (sống hòa thuận)." },
+
+          // VI. Dictionary (placed in logical sequence 29-40 or original numbering)
+          { 
+            id: 35, section: "VI. DICTIONARY (0.5 PT)", type: "fill",
+            passage: "tradition /trə'dɪʃ.ən/ (noun) [C, U] a belief, custom, or way of acting that people in a group have followed for a long time.\n- follow a tradition (e.g., Most families follow a tradition of making sticky rice cakes.)\n- break with tradition (e.g., They broke with tradition by holding a modern outdoor wedding.)\n- keep traditions alive (e.g., Folk singing clubs help local youths keep traditions alive.)",
+            q: "35. Complete with 2 or 3 words: We hope to encourage younger generations to __________ so our heritage will never disappear.", prompt: "DICTIONARY (2-3 words)", promptStart: "generations to", ans: "keep traditions alive", exp: "Cụm từ trong mục từ điển: 'keep traditions alive' (giữ gìn truyền thống sống mãi)." 
+          },
+          { id: 36, section: "VI. DICTIONARY (0.5 PT)", type: "fill", q: "36. Complete with 2 or 3 words: Every year, my family __________ of visiting our grandparents during Tet.", prompt: "DICTIONARY (2-3 words)", promptStart: "my family", ans: "follows a tradition", exp: "Cụm từ trong mục từ điển: 'follow a tradition' (chia động từ 'follows' theo chủ ngữ số ít 'my family')." },
+
+          // VII. Word forms
+          { id: 29, section: "VII. WORD FORMS (1.5 PTS)", type: "fill", q: "29. There were over thirty __________ from different secondary schools joining the school chess tournament last month.", prompt: "PARTICIPATE", promptStart: "thirty", ans: "participants", exp: "Sau số từ 'thirty' cần danh từ số nhiều chỉ người tham gia -> 'participants'." },
+          { id: 30, section: "VII. WORD FORMS (1.5 PTS)", type: "fill", q: "30. The Ede people have a very rich __________ heritage with many unique festivals.", prompt: "CULTURE", promptStart: "rich", ans: "cultural", exp: "Trước danh từ 'heritage' cần tính từ bổ nghĩa -> 'cultural' (thuộc văn hóa)." },
+          { id: 31, section: "VII. WORD FORMS (1.5 PTS)", type: "fill", q: "31. The villagers welcomed us __________ with traditional rice wine and folk songs.", prompt: "SPECIAL", promptStart: "welcomed us", ans: "specially", exp: "Bổ nghĩa cho động từ 'welcomed' cần trạng từ -> 'specially' (một cách đặc biệt)." },
+          { id: 32, section: "VII. WORD FORMS (1.5 PTS)", type: "fill", q: "32. Traditional games are becoming __________ among young people because many of them prefer playing video games.", prompt: "POPULAR", promptStart: "becoming", ans: "unpopular", exp: "Dựa vào ngữ cảnh (nhiều bạn trẻ thích chơi điện tử hơn), trò chơi dân gian trở nên không phổ biến -> 'unpopular'." },
+          { id: 33, section: "VII. WORD FORMS (1.5 PTS)", type: "fill", q: "33. Doing origami helps increase our __________.", prompt: "CREATIVE", promptStart: "increase our", ans: "creativity", exp: "Sau tính từ sở hữu 'our' cần danh từ -> 'creativity' (sự sáng tạo)." },
+          { id: 34, section: "VII. WORD FORMS (1.5 PTS)", type: "fill", q: "34. The two villages __________ by a new bridge last year.", prompt: "CONNECTION", promptStart: "two villages", ans: "were connected", exp: "Câu bị động ở thì quá khứ đơn ('last year') với chủ ngữ số nhiều -> 'were connected'." },
+
+          // VIII. Rewrite
+          { id: 37, section: "VIII. REWRITE (1.0 PT)", type: "fill", q: "37. My hobby is to collect traditional clothes from different ethnic groups.", prompt: "ENJOY", promptStart: "I enjoy", ans: "collecting traditional clothes from different ethnic groups.", exp: "Cấu trúc tương đương: My hobby is to V = I enjoy + V-ing." },
+          { id: 38, section: "VIII. REWRITE (1.0 PT)", type: "fill", q: "38. Lan doesn't drive a car as carefully as Hoa. (Using Comparative adverb)", prompt: "COMPARATIVE ADVERB", promptStart: "Hoa drives", ans: "a car more carefully than Lan.", exp: "So sánh hơn với trạng từ dài 'carefully': Hoa drives (a car) more carefully than Lan." },
+          { id: 39, section: "VIII. REWRITE (1.0 PT)", type: "fill", q: "39. There are <u>54</u> ethnic groups in Viet Nam. (Make a question for the underlined part)", prompt: "WH-QUESTION", promptStart: "How", ans: "many ethnic groups are there in Viet Nam?", exp: "Hỏi số lượng danh từ đếm được số nhiều: How many + N(số nhiều) + are there...?" },
+          { id: 40, section: "VIII. REWRITE (1.0 PT)", type: "fill", q: "40. I wanted to join the traditional festival. I was too busy. (make a compound sentence)", prompt: "COMPOUND SENTENCE", promptStart: "I wanted", ans: "to join the traditional festival, but I was too busy.", exp: "Nối hai mệnh đề đối lập thành câu ghép bằng liên từ ', but'." }
+        ]
+      },
+      2: {
+        title: "ĐỀ ÔN TẬP CUỐI HK1 - ĐỀ SỐ 2",
+        questions: [
+          { id: 5, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "5. Choose the word whose underlined part is pronounced differently from the others: A. h<u>ou</u>r  B. <u>ou</u>r  C. fl<u>ou</u>r  D. t<u>ou</u>r", options: ["A. hour", "B. our", "C. flour", "D. tour"], ans: 3, exp: "'tour' phát âm là /ʊə/, các từ còn lại phát âm là /aʊə/ (hoặc /aʊ/ + /ə/)." },
+          { id: 6, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "6. Choose the word whose underlined part is pronounced differently from the others: A. p<u>oi</u>nt  B. b<u>oi</u>l  C. ch<u>oi</u>r  D. j<u>oi</u>n", options: ["A. point", "B. boil", "C. choir", "D. join"], ans: 2, exp: "'choir' phát âm là /aɪə/, các từ còn lại phát âm là /ɔɪ/." },
+          { id: 7, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "7. Choose the word that has a different stress pattern from the others: A. harvest  B. parade  C. village  D. offering", options: ["A. harvest", "B. parade", "C. village", "D. offering"], ans: 1, exp: "'parade' nhấn trọng âm âm tiết 2 (pa'rade), các từ còn lại nhấn âm tiết 1." },
+          { id: 8, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "8. Choose the word that has a different stress pattern from the others: A. ancestor  B. relative  C. tradition  D. heritage", options: ["A. ancestor", "B. relative", "C. tradition", "D. heritage"], ans: 2, exp: "'tradition' nhấn trọng âm âm tiết 2 (tra'dition), các từ còn lại nhấn âm tiết 1." },
+          { id: 9, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "9. A: Do you know what the largest and tallest house in a village of an ethnic minority group is?\nB: Yes, it's the __________, where villagers gather for important festivals and meetings.", options: ["A. stilt house", "B. communal house", "C. bamboo house", "D. wooden statue"], ans: 1, exp: "'communal house' (nhà rông / nhà sinh hoạt cộng đồng) là ngôi nhà lớn nhất và cao nhất trong buôn làng." },
+          { id: 10, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "10. A: __________ did you go on your last vacation?\nB: I went to Sa Pa with my family to explore the local culture.", options: ["A. which", "B. what place", "C. where", "D. when"], ans: 2, exp: "Câu trả lời chỉ địa điểm ('to Sa Pa') nên dùng từ để hỏi 'Where'." },
+          { id: 11, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "11. A: How many people were there at the family __________ last weekend?\nB: There were about twenty-five of us, including my grandparents, aunts, and cousins.", options: ["A. unit", "B. united", "C. union", "D. reunion"], ans: 3, exp: "Cụm danh từ 'family reunion' (buổi họp mặt / đoàn tụ gia đình)." },
+          { id: 12, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "12. A: I was late for class again this morning because of the heavy traffic.\nB: If you want to arrive at school on time, you should leave home __________.", options: ["A. earlier", "B. more earlier", "C. earliest", "D. most early"], ans: 0, exp: "So sánh hơn của trạng từ ngắn 'early' -> 'earlier' (sớm hơn)." },
+          { id: 13, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "13. A: Can you tell me something about the Thai ethnic group in Vietnam?\nB: Sure, __________ Thai have __________ population of about 1,500,000 people.", options: ["A. A – a", "B. The – an", "C. The – a", "D. x – a"], ans: 2, exp: "Dùng 'The' trước tên dân tộc chỉ cả cộng đồng ('The Thai') và cụm cố định 'have a population of...'." },
+          { id: 14, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "14. \"Do you want to hang out at 7p.m?\" - \"__________\"", options: ["A. I have dinner at 7p.m.", "B. OK. See you at 7p.m.", "C. OK. See you again.", "D. See you there."], ans: 1, exp: "Lời đáp đồng ý lời rủ đi chơi vào lúc 7 giờ tối." },
+
+          { id: 15, section: "III. SIGNS AND NOTICES (0.5 PT)", type: "mcq", q: "15. What does the sign say? (Biển báo nút nhấn chuông báo cháy: FIRE ALARM)", options: ["A. Press this alarm when there is a fire.", "B. You mustn't press this alarm.", "C. This is a dangerous place because of fire.", "D. You can cause the fire."], ans: 0, exp: "Biển báo 'FIRE ALARM' hướng dẫn nhấn chuông báo động khi có hỏa hoạn." },
+          { id: 16, section: "III. SIGNS AND NOTICES (0.5 PT)", type: "mcq", q: "16. What does the sign say?\n[Wet Paint! Please use other entrance]", options: ["A. You can learn how to paint here.", "B. Your painting may get wet here.", "C. Someone has just painted a door here.", "D. You may get wet if you paint here."], ans: 2, exp: "'Wet Paint! Please use other entrance' nghĩa là cửa/lối vào này vừa mới sơn còn ướt, vui lòng đi lối khác." },
+
+          { 
+            id: 17, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq",
+            passage: "Read the passage about the Tomato Festival in Spain and do the tasks below.\nEvery year on the last Wednesday of August, thousands of locals and tourists gather in Buñol, a small town near Valencia in eastern Spain, for La Tomatina. Known around the world as the largest tomato fight, this lively festival began in 1945 during a local street parade and has grown into an exciting cultural event. The main action usually lasts about an hour and starts after a traditional ham is placed atop a tall, greased pole. Once someone reaches the prize, a water cannon signals the beginning of the fight. Trucks dump over one hundred metric tons of ripe tomatoes into the town square, and participants throw them joyfully with friends and strangers.\nOrganizers remind visitors to crush tomatoes gently before throwing them to stay safe, and everyone wears old clothes and goggles. When a second signal sounds, the throwing stops immediately. Afterward, fire trucks wash down the streets while people celebrate with music and paella.",
+            q: "17. Write T (True) or F (False): La Tomatina takes place in a town near Valencia in Spain.",
+            options: ["True (T)", "False (F)"], ans: 0, exp: "Đúng (True). Dẫn chứng: 'gather in Buñol, a small town near Valencia in eastern Spain, for La Tomatina.'" 
+          },
+          { id: 18, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "18. Write T (True) or F (False): The festival started in 1945 during a school sports day.", options: ["True (T)", "False (F)"], ans: 1, exp: "Sai (False). Lễ hội bắt đầu trong một cuộc diễu hành đường phố địa phương ('during a local street parade'), không phải ngày hội thể thao trường học." },
+          { id: 19, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "19. Write T (True) or F (False): The tomato fight begins as soon as someone climbs to get the ham on the greased pole.", options: ["True (T)", "False (F)"], ans: 0, exp: "Đúng (True). Dẫn chứng: 'Once someone reaches the prize, a water cannon signals the beginning of the fight.'" },
+          { id: 20, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "20. Write T (True) or F (False): Participants are advised to wear goggles and crush the tomatoes gently before throwing them.", options: ["True (T)", "False (F)"], ans: 0, exp: "Đúng (True). Dẫn chứng: 'remind visitors to crush tomatoes gently before throwing them to stay safe, and everyone wears old clothes and goggles.'" },
+          { id: 21, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "21. When does La Tomatina happen each year?", options: ["A. On the first Wednesday of August", "B. On the last Wednesday of August", "C. In mid-October on a Sunday", "D. During the winter harvest season"], ans: 1, exp: "Dẫn chứng ngay câu đầu tiên: 'Every year on the last Wednesday of August...'." },
+          { id: 22, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "22. What do people do after the tomato fight ends?", options: ["A. They hold a boat race on the river.", "B. They climb another greased pole for prizes.", "C. Streets are washed down while people enjoy music and paella.", "D. They pack extra tomatoes to take home."], ans: 2, exp: "Dẫn chứng câu cuối bài: 'Afterward, fire trucks wash down the streets while people celebrate with music and paella.'" },
+
+          { 
+            id: 23, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq",
+            passage: "Every country has its own unique customs and traditions, and Vietnam is no exception. During the Lunar New Year, known as Tet, families gather to celebrate and welcome a prosperous year ahead. Before Tet arrives, people usually spend days cleaning and (23) __________ their houses with colorful flowers like peach blossoms and kumquat trees. They believe that sweeping away the dust helps remove bad luck from the old year. On New Year's Eve, family members enjoy a (24) __________ dinner together, sharing traditional dishes such as banh chung and pickled onions. Children are always excited because they receive lucky money in red envelopes (25) __________ their parents and grandparents. In addition, visiting pagodas to pray for good health and happiness is a common (26) __________ across the country. Although modern life is changing rapidly, Vietnamese people still (27) __________ these meaningful traditions alive and pass them down (28) __________ from generation to generation.",
+            q: "Blank (23):", options: ["A. decorate", "B. decorating", "C. decorated", "D. decoration"], ans: 1, exp: "Cấu trúc 'spend time + V-ing' và song song với 'cleaning' -> 'decorating'." 
+          },
+          { id: 24, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (24):", options: ["A. delicious", "B. deliciously", "C. delicacy", "D. delight"], ans: 0, exp: "Trước danh từ 'dinner' cần tính từ bổ nghĩa -> 'delicious' (bữa tối ngon miệng)." },
+          { id: 25, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (25):", options: ["A. in", "B. at", "C. from", "D. for"], ans: 2, exp: "Cấu trúc 'receive something from somebody' (nhận cái gì từ ai)." },
+          { id: 26, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (26):", options: ["A. practice", "B. practical", "C. practically", "D. practicing"], ans: 0, exp: "Sau mạo từ 'a' và tính từ 'common' cần danh từ -> 'practice' (tập tục, thói quen phổ biến)." },
+          { id: 27, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (27):", options: ["A. keeps", "B. kept", "C. keeping", "D. keep"], ans: 3, exp: "Chủ ngữ số nhiều 'Vietnamese people' ở hiện tại đơn dùng động từ nguyên mẫu 'keep' (keep traditions alive)." },
+          { id: 28, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (28):", options: ["A. respectful", "B. respect", "C. respectfully", "D. respecting"], ans: 2, exp: "Bổ nghĩa cho cụm động từ 'pass them down' cần trạng từ -> 'respectfully' (một cách trân trọng)." },
+
+          { id: 29, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "29. There is a dance __________ on TV tonight.", prompt: "COMPETE", promptStart: "a dance", ans: "competition", exp: "Sau 'a dance' cần danh từ chỉ cuộc thi -> 'competition' (cuộc thi nhảy)." },
+          { id: 30, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "30. The Rong house is the most impressive and __________ building in a Bahnar village.", prompt: "TRADITION", promptStart: "impressive and", ans: "traditional", exp: "Song song với tính từ 'impressive' và đứng trước danh từ 'building' cần tính từ -> 'traditional'." },
+          { id: 31, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "31. During the Tet holiday, Vietnamese families often gather together to __________ the Kitchen Gods.", prompt: "WORSHIP", promptStart: "together to", ans: "worship", exp: "Cấu trúc 'to + V-inf' chỉ mục đích -> 'worship' (thờ cúng ông Táo)." },
+          { id: 32, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "32. Many ethnic minority women weave cloth and embroider patterns very __________.", prompt: "SKILL", promptStart: "patterns very", ans: "skillfully", exp: "Bổ nghĩa cho động từ 'weave' và 'embroider' cần trạng từ -> 'skillfully' (một cách khéo léo)." },
+          { id: 33, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "33. Stilt houses are usually built on high posts to protect people from wild animals and __________.", prompt: "FLOOD", promptStart: "animals and", ans: "floods", exp: "Song song với danh từ số nhiều 'wild animals' dùng danh từ số nhiều 'floods' (lũ lụt)." },
+          { id: 34, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "34. It is considered __________ to point your finger at someone while talking to them in many cultures.", prompt: "POLITE", promptStart: "is considered", ans: "impolite", exp: "Chỉ tay vào người khác khi nói chuyện bị coi là bất lịch sự -> 'impolite'." },
+
+          { 
+            id: 35, section: "VII. DICTIONARY (0.5 PT)", type: "fill",
+            passage: "danger noun [A2] /'deɪndʒə(r)/\n1. [uncountable] the possibility of something happening that will injure, harm, kill somebody, or damage or destroy something\n- Danger! Keep Out!\n- Firefighters face danger every day.\n- in danger: Children's lives are in danger every time they cross this road.\n- in grave/mortal danger: They found themselves in grave danger.\n- in danger of something: species in imminent danger of extinction\n- out of danger: Doctors said she is now out of danger (= not likely to die).",
+            q: "35. Firefighters are trained to __________ while saving lives and protecting property during emergencies.", prompt: "DICTIONARY", promptStart: "trained to", ans: "face danger", exp: "Cụm từ trong mục từ điển: 'face danger' (đối mặt với nguy hiểm)." 
+          },
+          { id: 36, section: "VII. DICTIONARY (0.5 PT)", type: "fill", q: "36. The children __________ when they wandered too close to the busy street without adult supervision.", prompt: "DICTIONARY", promptStart: "The children", ans: "were in danger", exp: "Cụm từ 'in danger' chia động từ to be quá khứ theo 'wandered' -> 'were in danger'." },
+
+          { id: 37, section: "VIII. REWRITE (1.0 PT)", type: "fill", q: "37. Ethnic minority people like to weave cloth, but they love to hold traditional festivals more. (Using PREFER)", prompt: "PREFER", promptStart: "Ethnic minority people", ans: "prefer holding traditional festivals to weaving cloth.", exp: "Cấu trúc: prefer + V-ing + to + V-ing (thích tổ chức lễ hội truyền thống hơn dệt vải)." },
+          { id: 38, section: "VIII. REWRITE (1.0 PT)", type: "fill", q: "38. A stilt house is built more simply than a modern villa. (Using Comparative adverb)", prompt: "COMPARATIVE ADVERB", promptStart: "A modern villa is built", ans: "more complicatedly than a stilt house.", exp: "Trái nghĩa với trạng từ 'more simply' là 'more complicatedly' (phức tạp hơn)." },
+          { id: 39, section: "VIII. REWRITE (1.0 PT)", type: "fill", q: "39. The Bahnar villagers gather at the communal house <u>to celebrate the New Rice Festival</u>. (Make a Wh-question for the underlined part)", prompt: "WH-QUESTION", promptStart: "Why", ans: "do the Bahnar villagers gather at the communal house?", exp: "Hỏi mục đích dùng 'Why + do + S + V-inf...?'." },
+          { id: 40, section: "VIII. REWRITE (1.0 PT)", type: "fill", q: "40. Vietnamese people respect their ancestors very much. They often prepare offerings on the altar on special occasions. (Using THEREFORE)", prompt: "THEREFORE", promptStart: "Vietnamese people", ans: "respect their ancestors very much; therefore, they often prepare offerings on the altar on special occasions.", exp: "Dùng '; therefore,' để nối mệnh đề nguyên nhân với mệnh đề kết quả." }
+        ]
+      },
+      3: {
+        title: "ĐỀ ÔN TẬP CUỐI HK1 - ĐỀ SỐ 3",
+        questions: [
+          { id: 5, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "5. Choose the word whose underlined part is pronounced differently from the others: A. t<u>ou</u>r  B. s<u>u</u>re  C. p<u>oo</u>r  D. s<u>ou</u>r", options: ["A. tour", "B. sure", "C. poor", "D. sour"], ans: 3, exp: "'sour' phát âm là /aʊə/, các từ còn lại phát âm là /ʊə/." },
+          { id: 6, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "6. Choose the word whose underlined part is pronounced differently from the others: A. c<u>oi</u>n  B. n<u>oi</u>se  C. ch<u>oi</u>r  D. j<u>oi</u>n", options: ["A. coin", "B. noise", "C. choir", "D. join"], ans: 2, exp: "'choir' phát âm là /aɪə/, các từ còn lại phát âm là /ɔɪ/." },
+          { id: 7, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "7. Choose the word that has a different stress pattern from the others: A. custom  B. bamboo  C. lantern  D. worship", options: ["A. custom", "B. bamboo", "C. lantern", "D. worship"], ans: 1, exp: "'bamboo' nhấn trọng âm âm tiết 2 (bam'boo), các từ còn lại nhấn âm tiết 1." },
+          { id: 8, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "8. Choose the word that has a different stress pattern from the others: A. ornament  B. festival  C. minority  D. ceremony", options: ["A. ornament", "B. festival", "C. minority", "D. ceremony"], ans: 2, exp: "'minority' nhấn trọng âm âm tiết 2 (mi'nority), các từ còn lại nhấn âm tiết 1." },
+          { id: 9, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "9. Minh: Look at those colourful wooden houses on tall posts! What are they called?\nLan: Oh, those are __________ of the ethnic minorities in the Central Highlands.", options: ["A. terraced houses", "B. stilt houses", "C. communal houses", "D. country houses"], ans: 1, exp: "Những ngôi nhà gỗ dựng trên các cột cao gọi là nhà sàn ('stilt houses')." },
+          { id: 10, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "10. Tom: __________ have you been to Ha Giang? - Mai: For about five days. It is fantastic here!", options: ["A. How far", "B. How often", "C. How long", "D. How many"], ans: 2, exp: "Câu trả lời chỉ khoảng thời gian ('For about five days') nên dùng 'How long'." },
+          { id: 11, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "11. Nam: Why do Vietnamese people clean and decorate their houses carefully before Tet?\nHoa: Because we believe it helps __________ bad luck from the old year and welcome good fortune.", options: ["A. chase away", "B. take over", "C. look after", "D. put up"], ans: 0, exp: "Cụm động từ 'chase away bad luck' (xua đuổi vận xui)." },
+          { id: 12, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "12. Sarah: Who dances __________ in your school's traditional dance club, Linh or Vy?\nPhong: Definitely Linh. She has practiced folk dancing since she was six.", options: ["A. more graceful", "B. graceful", "C. the most graceful", "D. more gracefully"], ans: 3, exp: "Bổ nghĩa cho động từ 'dances' và so sánh giữa 2 người dùng trạng từ so sánh hơn -> 'more gracefully'." },
+          { id: 13, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "13. __________ National Village for Ethnic Culture is __________ excellent place to learn about Vietnam's ethnic groups.", options: ["A. The – the", "B. Ø – a", "C. A – an", "D. The – an"], ans: 3, exp: "Dùng 'The' trước tên địa danh riêng có chứa danh từ chung ('The National Village...') và 'an' trước tính từ bắt đầu bằng nguyên âm ('an excellent place')." },
+          { id: 14, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "14. Jane: \"What gift should I bring to Bill's house-warming party?\" - Tom: \"__________\"", options: ["A. How about buying him an ornamental tree?", "B. Thank you very much.", "C. Sorry, but I'm busy on Friday.", "D. I'm glad you like it."], ans: 0, exp: "Câu gợi ý quà tặng phù hợp nhất cho tiệc tân gia: 'Mua tặng cậu ấy một cây cảnh thì sao?'." },
+
+          { id: 15, section: "III. SIGNS AND NOTICES (0.5 PT)", type: "mcq", q: "15. What does the sign say?\n[NOTICE: ELEVATOR OUT OF ORDER]", options: ["A. The elevator is working well.", "B. The elevator is not working and you cannot use it.", "C. There is no elevator here.", "D. The elevator is for special use only."], ans: 1, exp: "'OUT OF ORDER' nghĩa là thiết bị đang bị hỏng và không sử dụng được." },
+          { id: 16, section: "III. SIGNS AND NOTICES (0.5 PT)", type: "mcq", q: "16. What does the sign say? (Biển báo hình tròn viền đen nền trắng có người đi bộ ở giữa)", options: ["A. Pedestrians prohibited", "B. Pedestrians allowed", "C. No pedestrians crossing", "D. All vehicles prohibited"], ans: 1, exp: "Biển báo không có gạch chéo cấm biểu thị khu vực cho phép người đi bộ ('Pedestrians allowed')." },
+
+          { 
+            id: 17, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq",
+            passage: "Read the passage about the Ok Om Bok Festival and do the tasks below.\nThe Ok Om Bok Festival, also known as the Moon Worshipping Festival, is an important traditional festival of the Khmer people in southern Viet Nam. It takes place annually on the 15th day of the 10th lunar month at the end of the rainy season.\nThe festival is held to thank the Moon God for giving a good harvest. On the evening of the festival, families gather to prepare offerings like green rice flakes (com dep), bananas, and coconuts. An elderly person performs a ritual to worship the Moon.\nBesides solemn ceremonies, Ok Om Bok is famous for its Ghe Ngo boat race on the river, attracting thousands of spectators. People also release floating lanterns onto the water, creating a magical atmosphere at night.",
+            q: "17. Write T (True) or F (False): The Ok Om Bok Festival takes place at the beginning of the rainy season.",
+            options: ["True (T)", "False (F)"], ans: 1, exp: "Sai (False). Lễ hội diễn ra vào cuối mùa mưa ('at the end of the rainy season')." 
+          },
+          { id: 18, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "18. Write T (True) or F (False): Khmer people celebrate this festival to show gratitude to the Moon God for good crops.", options: ["True (T)", "False (F)"], ans: 0, exp: "Đúng (True). Dẫn chứng: 'The festival is held to thank the Moon God for giving a good harvest.'" },
+          { id: 19, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "19. Write T (True) or F (False): Green rice flakes and tropical fruits are among the offerings prepared for the ritual.", options: ["True (T)", "False (F)"], ans: 0, exp: "Đúng (True). Lễ vật gồm cốm dẹp ('green rice flakes'), chuối và dừa (trái cây nhiệt đới)." },
+          { id: 20, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "20. Write T (True) or F (False): The festival only includes quiet religious ceremonies without any outdoor entertainment.", options: ["True (T)", "False (F)"], ans: 1, exp: "Sai (False). Ngoài nghi lễ trang nghiêm còn có đua ghe Ngo sôi động và thả đèn hoa đăng." },
+          { id: 21, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "21. Where is the Ok Om Bok Festival mainly celebrated?", options: ["A. In the northern mountainous regions.", "B. In southern provinces like Tra Vinh and Soc Trang.", "C. In the Central Highlands.", "D. Only in Ho Chi Minh City."], ans: 1, exp: "Lễ hội của đồng bào Khmer ở miền Nam Việt Nam (như Trà Vinh, Sóc Trăng)." },
+          { id: 22, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "22. What can be inferred about the Ghe Ngo boat race from the passage?", options: ["A. It is a quiet event held inside pagodas.", "B. Only elderly people join the race.", "C. It is a famous and popular event with many viewers.", "D. It takes place after floating lanterns are released."], ans: 2, exp: "Dẫn chứng: 'famous for its Ghe Ngo boat race on the river, attracting thousands of spectators' (thu hút hàng ngàn khán giả)." },
+
+          { 
+            id: 23, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq",
+            passage: "Read the text below and choose the correct word for each space (23 - 28):\nEach family has their own (23) __________ and traditions. For example, my uncle's children spend two weeks in the countryside in summer time. Holding a party on everyone's birthday is another custom they (24) __________. In my family, it is becoming a custom to bake a (25) __________ cake on the last Sunday of each month. For my extended family, (26) __________, we gather on the first day of Tet. It is good for families to (27) __________ their traditions. However, from time to time, they can break with tradition to add variety (28) __________ their lives.",
+            q: "Blank (23):", options: ["A. customs", "B. customers", "C. customize", "D. custom"], ans: 0, exp: "Danh từ số nhiều 'customs' (phong tục) song song với 'traditions'." 
+          },
+          { id: 24, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (24):", options: ["A. practising", "B. to practise", "C. practise", "D. practised"], ans: 2, exp: "Chủ ngữ số nhiều 'they' ở thì hiện tại đơn dùng động từ nguyên mẫu 'practise' (thực hành / duy trì phong tục)." },
+          { id: 25, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (25):", options: ["A. specialize", "B. specialty", "C. special", "D. specially"], ans: 2, exp: "Trước danh từ 'cake' cần tính từ bổ nghĩa -> 'special' (chiếc bánh đặc biệt)." },
+          { id: 26, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (26):", options: ["A. tradition", "B. traditionally", "C. traditional", "D. traditions"], ans: 1, exp: "Trạng từ đứng giữa hai dấu phẩy để bổ nghĩa cho cả mệnh đề -> 'traditionally' (theo truyền thống)." },
+          { id: 27, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (27):", options: ["A. maintain", "B. break", "C. enjoy", "D. gather"], ans: 0, exp: "Cụm từ 'maintain their traditions' (duy trì truyền thống của họ)." },
+          { id: 28, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (28):", options: ["A. in", "B. to", "C. on", "D. from"], ans: 1, exp: "Cấu trúc 'add something to something' (thêm sự đa dạng vào cuộc sống)." },
+
+          { id: 29, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "29. The Muong people are well-known for their rich cultural __________ and folk songs.", prompt: "INHERIT", promptStart: "rich cultural", ans: "heritage", exp: "Cụm danh từ 'cultural heritage' (di sản văn hóa)." },
+          { id: 30, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "30. Life in a big city is much more __________ than in a small village.", prompt: "CONVENIENCE", promptStart: "much more", ans: "convenient", exp: "Sau to be 'is' và 'more' cần tính từ -> 'convenient' (thuận tiện)." },
+          { id: 31, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "31. The tourists __________ drank can wine in a jug, using a separate tube.", prompt: "COMMUNAL", promptStart: "The tourists", ans: "communally", exp: "Bổ nghĩa cho động từ 'drank' cần trạng từ -> 'communally' (cùng chung vui)." },
+          { id: 32, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "32. In Viet Nam, people often __________ their ancestors by burning incense.", prompt: "WORSHIPPER", promptStart: "people often", ans: "worship", exp: "Cần động từ chính chia ở hiện tại đơn theo chủ ngữ số nhiều 'people' -> 'worship' (thờ cúng)." },
+          { id: 33, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "33. The terraced fields in Sa Pa look extremely __________ during harvest season.", prompt: "PICTURE", promptStart: "look extremely", ans: "picturesque", exp: "Sau động từ nối 'look' và trạng từ 'extremely' cần tính từ -> 'picturesque' (đẹp như tranh vẽ)." },
+          { id: 34, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "34. Many families have three __________, creating unique cultural features.", prompt: "GENERATE", promptStart: "have three", ans: "generations", exp: "Sau số từ 'three' cần danh từ số nhiều -> 'generations' (ba thế hệ)." },
+
+          { 
+            id: 35, section: "VII. DICTIONARY SKILL (0.5 PT)", type: "fill",
+            passage: "offer (noun) /'ɒfə/:\n1) money willing to pay -> accept our offer / open to offers.\n2) price reduction -> special offer (e.g. This special offer is valid until month end.)",
+            q: "35. Complete with TWO or THREE words: I was given a __________ on clothing items on Black Friday.", prompt: "DICTIONARY (2-3 words)", promptStart: "given a", ans: "special offer", exp: "Cụm từ trong mục từ điển: 'special offer' (ưu đãi đặc biệt)." 
+          },
+          { id: 36, section: "VII. DICTIONARY SKILL (0.5 PT)", type: "fill", q: "36. Complete with TWO or THREE words: The price was $5000, but Tim is still __________ for his old car.", prompt: "DICTIONARY (2-3 words)", promptStart: "Tim is still", ans: "open to offers", exp: "Cụm từ trong mục từ điển: 'open to offers' (sẵn sàng nhận các mức trả giá/thương lượng)." },
+
+          { id: 37, section: "VIII. SENTENCE TRANSFORMATION (1.0 PT)", type: "fill", q: "37. Teenagers in the city like to watch TV, but they love to surf the Internet more. (Using PREFER)", prompt: "PREFER", promptStart: "Teenagers in the city", ans: "prefer surfing the Internet to watching TV.", exp: "Cấu trúc: prefer + V-ing + to + V-ing." },
+          { id: 38, section: "VIII. SENTENCE TRANSFORMATION (1.0 PT)", type: "fill", q: "38. A buffalo-drawn cart moves more slowly than a motorbike. (Using Comparative adverb)", prompt: "COMPARATIVE ADVERB", promptStart: "A motorbike moves", ans: "faster than a buffalo-drawn cart.", exp: "Trái nghĩa với 'more slowly' (chậm hơn) là trạng từ ngắn 'faster' (nhanh hơn)." },
+          { id: 39, section: "VIII. SENTENCE TRANSFORMATION (1.0 PT)", type: "fill", q: "39. He gave her <u>a bunch of flowers</u> for her birthday. (Make a Wh-question for the underlined part)", prompt: "WH-QUESTION", promptStart: "What", ans: "did he give her for her birthday?", exp: "Hỏi tân ngữ chỉ vật ở thì quá khứ đơn: What + did + S + V-inf...?" },
+          { id: 40, section: "VIII. SENTENCE TRANSFORMATION (1.0 PT)", type: "fill", q: "40. Nam studied very hard for the final exam. He got the highest score in his class. (Using THEREFORE)", prompt: "THEREFORE", promptStart: "Nam studied", ans: "very hard for the final exam; therefore, he got the highest score in his class.", exp: "Dùng '; therefore,' để nối mệnh đề nguyên nhân và kết quả." }
+        ]
+      },
+      4: {
+        title: "ĐỀ ÔN TẬP CUỐI HK1 - ĐỀ SỐ 4",
+        questions: [
+          { id: 5, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "5. Choose the word that has the underlined part pronounced differently from the others: A. t<u>ou</u>r  B. <u>ou</u>t  C. h<u>ou</u>se  D. h<u>ou</u>r", options: ["A. tour", "B. out", "C. house", "D. hour"], ans: 0, exp: "'tour' phát âm là /ʊə/, các từ còn lại phát âm là /aʊ/ (hoặc /aʊə/)." },
+          { id: 6, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "6. Choose the word that has the underlined part pronounced differently from the others: A. p<u>oi</u>nt  B. c<u>oi</u>n  C. v<u>oi</u>ce  D. tort<u>oi</u>se", options: ["A. point", "B. coin", "C. voice", "D. tortoise"], ans: 3, exp: "'tortoise' phát âm đuôi là /əs/, các từ còn lại phát âm phần gạch chân là /ɔɪ/." },
+          { id: 7, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "7. Choose the word which is stressed differently from the others: A. custom  B. livestock  C. highland  D. bamboo", options: ["A. custom", "B. livestock", "C. highland", "D. bamboo"], ans: 3, exp: "'bamboo' nhấn trọng âm âm tiết 2 (bam'boo), các từ còn lại nhấn âm tiết 1." },
+          { id: 8, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "8. Choose the word which is stressed differently from the others: A. holiday  B. decorate  C. addition  D. offering", options: ["A. holiday", "B. decorate", "C. addition", "D. offering"], ans: 2, exp: "'addition' nhấn trọng âm âm tiết 2 (ad'dition), các từ còn lại nhấn âm tiết 1." },
+          { id: 9, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "9. A: The Kinh use __________ to make banh chung and banh tet. - B: Yes. They are traditional cakes for Tet.", options: ["A. sticky rice", "B. wooden statue", "C. bamboo", "D. livestock"], ans: 0, exp: "'sticky rice' (gạo nếp) là nguyên liệu chính làm bánh chưng, bánh tét." },
+          { id: 10, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "10. A: __________ is it from the centre to your house? - B: It's about seven kilometers.", options: ["A. How long", "B. How far", "C. How often", "D. How much"], ans: 1, exp: "Câu trả lời chỉ khoảng cách ('about seven kilometers') nên dùng 'How far'." },
+          { id: 11, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "11. A: What do the Vietnamese often prepare to worship their ancestors during Tet holiday?\nB: They prepare __________ for the family altar.", options: ["A. offerings", "B. lanterns", "C. customs", "D. longevities"], ans: 0, exp: "Cụm từ 'prepare offerings for the family altar' (chuẩn bị lễ vật cúng bàn thờ gia tiên)." },
+          { id: 12, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "12. A: Are things in the city different from those in the country?\nB: Yes. Things in the city are __________ than in the country.", options: ["A. moderner", "B. most modern", "C. modern", "D. more modern"], ans: 3, exp: "So sánh hơn với tính từ dài 'modern' -> 'more modern'." },
+          { id: 13, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "13. A: Are there many stars in the sky? - B: Yes. There are billions of stars in __________ space.", options: ["A. the", "B. an", "C. a", "D. Ø"], ans: 3, exp: "'space' mang nghĩa không gian vũ trụ không dùng mạo từ ('in space')." },
+          { id: 14, section: "II. MULTIPLE CHOICE (2.5 PTS)", type: "mcq", q: "14. Tom: How about going out for dinner? - Jane: \"__________\" Let's go to our favourite restaurant.", options: ["A. It's a good idea.", "B. Well done.", "C. Yes, we do.", "D. You're welcome."], ans: 0, exp: "Lời đáp đồng ý với đề nghị 'How about...': 'It's a good idea.'." },
+
+          { id: 15, section: "III. SIGNS AND NOTICES (0.5 PT)", type: "mcq", q: "15. What does the sign say? (Biển báo gạch chéo cấm chặt cây)", options: ["A. You must cut down the trees.", "B. You can cut down the trees.", "C. You mustn't cut down the trees.", "D. You should cut down the trees."], ans: 2, exp: "Biển báo gạch chéo hình cái cây mang nghĩa nghiêm cấm chặt cây ('You mustn't cut down the trees')." },
+          { id: 16, section: "III. SIGNS AND NOTICES (0.5 PT)", type: "mcq", q: "16. What does the notice say?\n[Biểu tượng găng tay: Wear gloves]", options: ["A. It's a good idea to wear gloves here.", "B. Hand protection is mandatory before entering.", "C. Remember to bring your own gloves.", "D. You don't have to wear gloves in this place."], ans: 1, exp: "Biển báo yêu cầu đeo găng tay mang tính bắt buộc ('mandatory') để bảo vệ tay." },
+
+          { 
+            id: 17, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq",
+            passage: "Read the passage about traditional markets in Vietnam and do the tasks below.\nIn Viet Nam, a market is a trading place, reflecting the life of the community. A traditional market is a social gathering point for people of all ages. People go to the market not only to buy and sell things but also to eat, drink, and socialize.\nAt Sa Pa Market in the northern highlands, people wear their nicest clothes, buy things, play the flute, and dance. This gathering is called 'Love Market'. Some countryside markets in the Mekong Delta are held on boats. The most exciting time is early morning when boats arrive loaded up with agricultural products.",
+            q: "17. Write T (True) or F (False): Traditional markets in Viet Nam reflect the life of the community.",
+            options: ["True (T)", "False (F)"], ans: 0, exp: "Đúng (True). Dẫn chứng ngay câu đầu bài: 'a market is a trading place, reflecting the life of the community.'" 
+          },
+          { id: 18, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "18. Write T (True) or F (False): Children find traditional markets boring and uninteresting.", options: ["True (T)", "False (F)"], ans: 1, exp: "Sai (False). Chợ truyền thống là điểm tụ họp của mọi lứa tuổi ('for people of all ages')." },
+          { id: 19, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "19. Write T (True) or F (False): People go to traditional markets only to buy and sell things.", options: ["True (T)", "False (F)"], ans: 1, exp: "Sai (False). Người dân đi chợ không chỉ để mua bán mà còn để ăn uống và giao lưu ('not only to buy and sell things but also to eat, drink, and socialize')." },
+          { id: 20, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "20. Write T (True) or F (False): At Sa Pa Market, people can meet, make friends, and look for lovers.", options: ["True (T)", "False (F)"], ans: 0, exp: "Đúng (True). Cuộc tụ họp tại chợ Sa Pa được gọi là Chợ Tình ('Love Market')." },
+          { id: 21, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "21. Where is Sa Pa Market located?", options: ["A. In the south of Viet Nam.", "B. In the highlands in the north of Viet Nam.", "C. In the Mekong Delta.", "D. In the centre of Viet Nam."], ans: 1, exp: "Dẫn chứng: 'At Sa Pa Market in the northern highlands...'." },
+          { id: 22, section: "IV. READING COMPREHENSION (1.5 PTS)", type: "mcq", q: "22. When is the most exciting time at floating markets in the Mekong Delta?", options: ["A. In the afternoon.", "B. At noon.", "C. In the evening.", "D. In the early morning."], ans: 3, exp: "Dẫn chứng câu cuối bài: 'The most exciting time is early morning when boats arrive loaded up with agricultural products.'" },
+
+          { 
+            id: 23, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq",
+            passage: "Read the text below and choose the correct word for each space (23 - 28):\nTet is the biggest festival in Vietnam. To (23) __________ Tet, Vietnamese people make many tasty (24) __________ foods. The most important food includes Chung cakes, sausages, boiled chicken, and spring rolls. Chung cake is wrapped in green leaves; (25) __________, this cake needs a lot of preparation. Sausages are difficult (26) __________, so people often buy them. Sticky rice and spring rolls must be (27) __________ immediately after cooking, so they are often made (28) __________ home.",
+            q: "Blank (23):", options: ["A. celebrate", "B. join", "C. take part in", "D. participate"], ans: 0, exp: "Cụm từ 'celebrate Tet' (ăn mừng / đón Tết)." 
+          },
+          { id: 24, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (24):", options: ["A. delicious", "B. traditional", "C. spicy", "D. tradition"], ans: 1, exp: "Cụm từ 'traditional foods' (các món ăn truyền thống)." },
+          { id: 25, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (25):", options: ["A. because", "B. while", "C. therefore", "D. however"], ans: 3, exp: "Dùng trạng từ 'however' (tuy nhiên) đứng sau dấu chấm phẩy và trước dấu phẩy để chỉ sự tương phản." },
+          { id: 26, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (26):", options: ["A. to make", "B. making", "C. make", "D. makes"], ans: 0, exp: "Cấu trúc 'Adj + to V-inf': 'difficult to make' (khó làm)." },
+          { id: 27, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (27):", options: ["A. touched", "B. smelled", "C. looked", "D. served"], ans: 3, exp: "Cấu trúc bị động 'must be served' (phải được dọn lên / thưởng thức ngay sau khi nấu)." },
+          { id: 28, section: "V. FILL IN THE BLANKS (1.5 PTS)", type: "mcq", q: "Blank (28):", options: ["A. to", "B. for", "C. at", "D. in"], ans: 2, exp: "Cụm giới từ cố định: 'at home' (tại nhà)." },
+
+          { id: 29, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "29. The population of Viet Nam contains a rich __________ of ethnic groups.", prompt: "DIVERSE", promptStart: "a rich", ans: "diversity", exp: "Sau mạo từ 'a' và tính từ 'rich' cần danh từ -> 'diversity' (sự đa dạng)." },
+          { id: 30, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "30. The Tay community practice __________ religious beliefs including ancestor worship.", prompt: "TRADITION", promptStart: "practice", ans: "traditional", exp: "Trước cụm danh từ 'religious beliefs' cần tính từ -> 'traditional' (truyền thống)." },
+          { id: 31, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "31. Children should show __________ to their grandparents and elders.", prompt: "RESPECT", promptStart: "should show", ans: "respect", exp: "Sau động từ 'show' cần danh từ -> 'respect' (sự kính trọng)." },
+          { id: 32, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "32. The best way to learn about other cultures is to __________ with local people.", prompt: "SOCIAL", promptStart: "is to", ans: "socialize", exp: "Sau 'to' cần động từ nguyên mẫu -> 'socialize' (giao lưu, hòa nhập)." },
+          { id: 33, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "33. Exam preparations can make students feel extremely __________.", prompt: "STRESS", promptStart: "feel extremely", ans: "stressed", exp: "Cấu trúc 'feel + Adj' miêu tả cảm xúc của con người -> 'stressed' (căng thẳng)." },
+          { id: 34, section: "VI. WORD FORMS (1.5 PTS)", type: "fill", q: "34. Ethnic __________ make up about 15 percent of Vietnam's population.", prompt: "MINOR", promptStart: "Ethnic", ans: "minorities", exp: "Cụm danh từ số nhiều 'Ethnic minorities' (các dân tộc thiểu số) phù hợp với động từ chia số nhiều 'make up'." },
+
+          { 
+            id: 35, section: "VII. DICTIONARY SKILL (0.5 PT)", type: "fill",
+            passage: "safety /'seɪfti/ (noun) [U]: state of being safe from danger or harm.\n- return home safely: The villagers returned home safely after the storm.\n- ensure / keep the safety of: The teacher must ensure the safety of all children during trips.",
+            q: "35. Complete with TWO or THREE words: After the storm, the villagers finally __________.", prompt: "DICTIONARY (2-3 words)", promptStart: "villagers finally", ans: "returned home safely", exp: "Cụm từ trong mục từ điển: 'returned home safely' (trở về nhà an toàn)." 
+          },
+          { id: 36, section: "VII. DICTIONARY SKILL (0.5 PT)", type: "fill", q: "36. Complete with TWO or THREE words: The teacher's responsibility is to __________ of all the children during the trip.", prompt: "DICTIONARY (2-3 words)", promptStart: "responsibility is to", ans: "ensure the safety", exp: "Cụm từ trong mục từ điển: 'ensure the safety' (hoặc 'keep the safety')." },
+
+          { id: 37, section: "VIII. SENTENCE TRANSFORMATION (1.0 PT)", type: "fill", q: "37. My sister loves to listen to music. (Using 'fond')", prompt: "FOND", promptStart: "My sister", ans: "is fond of listening to music.", exp: "Cấu trúc tương đương: love to V = be fond of + V-ing." },
+          { id: 38, section: "VIII. SENTENCE TRANSFORMATION (1.0 PT)", type: "fill", q: "38. Lan speaks English more fluently than Hoa. (Using Comparative adverb)", prompt: "COMPARATIVE ADVERB", promptStart: "Hoa speaks", ans: "English less fluently than Lan.", exp: "Viết lại so sánh ngược lại bằng trạng từ 'less': Hoa speaks English less fluently than Lan." },
+          { id: 39, section: "VIII. SENTENCE TRANSFORMATION (1.0 PT)", type: "fill", q: "39. They mainly live <u>in the mountains</u>. (Make Wh-question for underlined part)", prompt: "WH-QUESTION", promptStart: "Where", ans: "do they mainly live?", exp: "Hỏi địa điểm dùng 'Where + do + S + V-inf...?'." },
+          { id: 40, section: "VIII. SENTENCE TRANSFORMATION (1.0 PT)", type: "fill", q: "40. My parents work hard every day. They never complain about anything. (Using compound sentence)", prompt: "COMPOUND SENTENCE", promptStart: "My parents", ans: "work hard every day, but they never complain about anything.", exp: "Nối 2 mệnh đề có ý nghĩa đối lập thành câu ghép dùng liên từ ', but'." }
+        ]
+      }
+    };
+
+    let currentTab = 'theory';
+    let userAnswers = {};
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      userAnswers = {};
+
+      // Update Header Tab Buttons
+      const allTabs = ['theory', 1, 2, 3, 4];
+      allTabs.forEach(t => {
+        const btn = document.getElementById(`btn-tab-${t}`);
+        if (t === tabId) {
+          btn.className = "px-4 py-2 text-sm md:text-base font-bold rounded-lg transition bg-white text-indigo-700 shadow-sm flex items-center gap-1.5";
+        } else {
+          btn.className = "px-4 py-2 text-sm md:text-base font-bold rounded-lg transition text-indigo-100 hover:bg-indigo-700 flex items-center gap-1.5";
+        }
+      });
+
+      const theorySection = document.getElementById('theory-section');
+      const practiceSection = document.getElementById('practice-section');
+
+      if (tabId === 'theory') {
+        theorySection.classList.remove('hidden');
+        practiceSection.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        theorySection.classList.add('hidden');
+        practiceSection.classList.remove('hidden');
+        document.getElementById('current-test-title').innerText = testsData[tabId].title;
+        document.getElementById('score-card').classList.add('hidden');
+        renderQuestions(tabId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions(testId) {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      const test = testsData[testId];
+      let currentSection = '';
+
+      test.questions.forEach((q) => {
+        if (q.section !== currentSection) {
+          currentSection = q.section;
+          const sectionHeader = document.createElement('h3');
+          sectionHeader.className = "text-xl font-extrabold text-indigo-900 border-b-2 border-indigo-200 pb-2 mt-8 mb-4 uppercase tracking-wide flex items-center gap-2";
+          sectionHeader.innerHTML = `<i class="fa-solid fa-bookmark text-amber-500"></i> ${currentSection}`;
+          container.appendChild(sectionHeader);
+        }
+
+        if (q.passage) {
+          const passageBox = document.createElement('div');
+          passageBox.className = "bg-indigo-50/70 p-5 rounded-2xl border border-indigo-100 text-slate-800 mb-5 whitespace-pre-line text-lg leading-relaxed shadow-sm";
+          passageBox.innerHTML = `<div class="font-bold text-indigo-900 text-base uppercase mb-2"><i class="fa-solid fa-file-lines"></i> Đoạn Văn / Mục Từ Điển Tham Chiếu:</div>${q.passage}`;
+          container.appendChild(passageBox);
+        }
+
+        const qCard = document.createElement('div');
+        qCard.className = "bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative";
+        qCard.id = `q-card-${q.id}`;
+
+        let html = '';
+
+        if (q.type === 'mcq') {
+          html += `<p class="font-bold text-slate-900 text-lg mb-4 leading-snug whitespace-pre-line">${q.q}</p>`;
+          html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-2">`;
+          q.options.forEach((opt, optIdx) => {
+            html += `
+              <button onclick="selectMCQ(${q.id}, ${optIdx})" id="btn-q-${q.id}-${optIdx}" 
+                      class="option-btn text-left p-4 rounded-xl border border-slate-200 text-slate-700 transition font-medium text-base flex items-center gap-2">
+                ${opt}
+              </button>
+            `;
+          });
+          html += `</div>`;
+        } else if (q.type === 'fill') {
+          const isDictOrWordForm = /dictionary|word form/i.test(q.section);
+          const hasInlineBlank = /_{3,}/.test(q.q);
+
+          if (isDictOrWordForm && hasInlineBlank) {
+            const parts = q.q.split(/_{3,}/);
+            const beforeBlank = parts[0] || '';
+            const afterBlank = parts.slice(1).join('_____');
+            const hintLabel = /dictionary/i.test(q.section) ? 'Gợi ý từ điển' : 'Từ gốc';
+
+            html += `
+              <div class="mb-2">
+                ${q.prompt ? `<div class="text-sm font-semibold text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-md inline-block mb-3">${hintLabel}: <strong>${q.prompt}</strong></div>` : ''}
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 leading-loose text-slate-900 text-lg font-medium">
+                  <span>${beforeBlank}</span>
+                  <input type="text" id="input-q-${q.id}" oninput="saveInput(${q.id})"
+                         placeholder="Điền đáp án..."
+                         class="inline-block w-44 sm:w-56 mx-1 px-3 py-1 border-b-2 border-indigo-500 rounded-lg text-base sm:text-lg text-indigo-900 font-bold bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none align-baseline">
+                  <span>${afterBlank}</span>
+                </div>
+              </div>
+            `;
+          } else {
+            html += `
+              <div class="mb-2">
+                <p class="font-bold text-slate-900 text-lg mb-2 leading-snug whitespace-pre-line">${q.q}</p>
+                ${q.prompt ? `<div class="text-sm font-semibold text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-md inline-block mb-3">Từ gốc / Dạng gợi ý: <strong>${q.prompt}</strong></div>` : ''}
+                
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mt-2">
+                  <label class="block text-slate-700 font-bold mb-2 text-base">
+                    ✍️ Nhập từ hoặc vế tiếp theo để hoàn thành câu:
+                  </label>
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    ${q.promptStart ? `<span class="font-bold text-indigo-700 text-lg bg-indigo-100/70 px-4 py-3 rounded-xl border border-indigo-200 whitespace-nowrap">${q.promptStart} ...</span>` : ''}
+                    <input type="text" id="input-q-${q.id}" oninput="saveInput(${q.id})" 
+                           placeholder="Gõ đáp án của bạn..." 
+                           class="w-full p-3.5 border border-slate-300 rounded-xl text-lg text-indigo-900 font-semibold focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white">
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        html += `
+          <div id="exp-${q.id}" class="hidden mt-4 p-4 rounded-xl text-base border">
+            <p class="font-bold text-lg mb-1" id="exp-title-${q.id}"></p>
+            <p class="text-slate-700 leading-relaxed" id="exp-text-${q.id}">${q.exp}</p>
+          </div>
+        `;
+
+        qCard.innerHTML = html;
+        container.appendChild(qCard);
+      });
+    }
+
+    function selectMCQ(qId, optIdx) {
+      userAnswers[qId] = optIdx;
+      const test = testsData[currentTab];
+      const q = test.questions.find(item => item.id === qId);
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`btn-q-${qId}-${idx}`);
+        if (idx === optIdx) {
+          btn.className = "option-btn text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-950 font-bold text-base shadow-sm";
+        } else {
+          btn.className = "option-btn text-left p-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-base";
+        }
+      });
+    }
+
+    function saveInput(qId) {
+      const val = document.getElementById(`input-q-${qId}`).value.trim();
+      userAnswers[qId] = val;
+    }
+
+    function normStr(str) {
+      return (str || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[.?!]$/, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function submitTest() {
+      const test = testsData[currentTab];
+      let correctCount = 0;
+
+      test.questions.forEach(q => {
+        const expBox = document.getElementById(`exp-${q.id}`);
+        const expTitle = document.getElementById(`exp-title-${q.id}`);
+        expBox.classList.remove('hidden');
+
+        if (q.type === 'mcq') {
+          const selected = userAnswers[q.id];
+          q.options.forEach((_, idx) => {
+            const btn = document.getElementById(`btn-q-${q.id}-${idx}`);
+            btn.disabled = true;
+            if (idx === q.ans) {
+              btn.classList.add('correct-ans');
+            } else if (idx === selected) {
+              btn.classList.add('wrong-ans');
+            }
+          });
+
+          if (selected === q.ans) {
+            correctCount++;
+            expBox.className = "mt-4 p-4 rounded-xl text-base bg-emerald-50 border border-emerald-300 text-emerald-900";
+            expTitle.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> Chính xác!`;
+          } else {
+            expBox.className = "mt-4 p-4 rounded-xl text-base bg-rose-50 border border-rose-300 text-rose-900";
+            expTitle.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> Chưa chính xác. Đáp án đúng là: <strong>${q.options[q.ans]}</strong>`;
+          }
+        } else if (q.type === 'fill') {
+          const inputElem = document.getElementById(`input-q-${q.id}`);
+          if (inputElem) inputElem.disabled = true;
+
+          const userVal = normStr(userAnswers[q.id]);
+          const targetAns = normStr(q.ans);
+          const promptStartVal = normStr(q.promptStart);
+          const fullUserVal = promptStartVal ? normStr(`${promptStartVal} ${userVal}`) : userVal;
+
+          // Support acceptable variants for specific items
+          let altTargets = [targetAns];
+          if (currentTab === 1 && q.id === 34) altTargets.push('connected');
+          if (currentTab === 1 && q.id === 38) altTargets.push('more carefully than lan');
+          if (currentTab === 4 && q.id === 36) altTargets.push('keep the safety');
+          if (currentTab === 4 && q.id === 38) altTargets.push('less fluently than lan');
+
+          const isCorrect = userVal !== '' && altTargets.some(t => 
+            userVal === t || 
+            fullUserVal === t || 
+            (t.startsWith(userVal) && userVal.length >= t.length * 0.85)
+          );
+
+          if (isCorrect) {
+            correctCount++;
+            if (inputElem) inputElem.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-bold');
+            expBox.className = "mt-4 p-4 rounded-xl text-base bg-emerald-50 border border-emerald-300 text-emerald-900";
+            expTitle.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> Chính xác!<br><span class="text-sm font-normal text-slate-700">Đáp án gợi ý chuẩn: <strong>${q.ans}</strong></span>`;
+          } else {
+            if (inputElem) inputElem.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+            expBox.className = "mt-4 p-4 rounded-xl text-base bg-rose-50 border border-rose-300 text-rose-900";
+            expTitle.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> Chưa chính xác.<br><span class="text-sm text-slate-800">Đáp án đúng đầy đủ là: <strong class="text-indigo-900">${q.promptStart ? q.promptStart + ' ' : ''}${q.ans}</strong></span>`;
+          }
+        }
+      });
+
+      const finalScore = ((correctCount / test.questions.length) * 10).toFixed(1);
+      document.getElementById('score-text').innerText = `${finalScore} / 10`;
+      document.getElementById('score-details').innerText = `Số câu đúng: ${correctCount} / ${test.questions.length} câu`;
+      document.getElementById('score-card').classList.remove('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetCurrentTest() {
+      userAnswers = {};
+      document.getElementById('score-card').classList.add('hidden');
+      renderQuestions(currentTab);
+    }
+
+    window.onload = () => {
+      switchTab('theory');
+    };
+  </script>
+</body>
+</html>
